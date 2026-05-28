@@ -4,14 +4,15 @@ This directory contains example scripts demonstrating how to use the Leneda API 
 
 ## Prerequisites
 
-Before running these examples, make sure you have installed the Leneda API client:
+Install the package:
 
 ```bash
-# python-venv commands included for convenience
-python3 -m venv ./venv
-. venv/bin/activate
-pip install -U setuptools pip
-pip install leneda-client
+uv add leneda-client
+```
+
+For the advanced examples use:
+```bash
+uv add "leneda-client[examples]"
 ```
 
 ## Usage

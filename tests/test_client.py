@@ -11,20 +11,20 @@ import aiohttp
 import pytest
 from aiohttp import ClientResponseError
 
-from src.leneda import LenedaClient
-from src.leneda.exceptions import (
+from leneda import LenedaClient
+from leneda.exceptions import (
     ForbiddenException,
     MeteringPointNotFoundException,
     UnauthorizedException,
 )
-from src.leneda.models import (
+from leneda.models import (
     AggregatedMeteringData,
     AggregatedMeteringValue,
     AuthenticationProbeResult,
     MeteringData,
     MeteringValue,
 )
-from src.leneda.obis_codes import ObisCode
+from leneda.obis_codes import ObisCode
 
 
 @pytest.mark.asyncio

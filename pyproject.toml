@@ -1,20 +1,80 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
 
-[tool.black]
+[project]
+name = "leneda-client"
+version = "0.7.0"
+description = "Python client for the Leneda energy data platform"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "fedus", email = "fedus@dillendapp.eu" },
+  { name = "Kaweechelchen", email = "t@io.lu" },
+]
+keywords = ["leneda", "energy", "api", "client"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "aiohttp>=3.9.0",
+  "python-dateutil>=2.8.2",
+]
+
+[project.optional-dependencies]
+examples = [
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/fedus/leneda-client"
+Issues = "https://github.com/fedus/leneda-client/issues"
+Source = "https://github.com/fedus/leneda-client"
+
+[dependency-groups]
+dev = [
+  "build>=1.2.0",
+  "mypy>=1.0.0",
+  "pytest>=7.0.0",
+  "pytest-asyncio>=0.23.0",
+  "pytest-cov>=4.0.0",
+  "ruff>=0.8.0",
+  "twine>=4.0.0",
+  "ty>=0.0.1a0",
+]
+
+[tool.ruff]
 line-length = 100
-target-version = ['py39', 'py310', 'py311']
-include = '\.pyi?$'
+target-version = "py39"
+src = ["src", "tests", "examples"]
 
-[tool.isort]
-profile = "black"
-line_length = 100
-multi_line_output = 3
-src_paths = ["src", "tests"]
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
 
 [tool.mypy]
 python_version = "3.9"
+mypy_path = "src"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -25,3 +85,10 @@ explicit_package_bases = true
 testpaths = ["tests"]
 python_files = "test_*.py"
 pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ty.environment]
+python-version = "3.9"
+
+[tool.uv.build-backend]
+module-name = "leneda"
